@@ -1,0 +1,176 @@
+============================================================
+CÁC THƯ VIỆN SỬ DỤNG TRONG EXPENSE SPLITTER WEB APPLICATION
+============================================================
+
+══════════════════════════════════════════════════════════
+I. THƯ VIỆN BACKEND (PYTHON)
+══════════════════════════════════════════════════════════
+
+1. FLASK CORE
+-------------
+   • Flask (v3.0.0)
+     - Framework web chính của ứng dụng
+     - Xử lý routing, request/response, templates
+     - Cung cấp cấu trúc MVC cho ứng dụng web
+
+   • Flask-SQLAlchemy (v3.1.1)
+     - Tích hợp SQLAlchemy ORM với Flask
+     - Quản lý kết nối và thao tác với cơ sở dữ liệu
+     - Tạo models và relationships giữa các bảng
+
+   • Flask-Migrate (v4.0.5)
+     - Quản lý database migrations (phiên bản cơ sở dữ liệu)
+     - Tự động tạo và áp dụng các thay đổi schema
+     - Sử dụng Alembic engine
+
+   • Flask-CORS (v4.0.0)
+     - Xử lý Cross-Origin Resource Sharing
+     - Cho phép frontend từ domain khác truy cập API
+     - Bảo mật và kiểm soát quyền truy cập
+
+2. AUTHENTICATION & SECURITY
+----------------------------
+   • Flask-JWT-Extended (v4.6.0)
+     - Tạo và xác thực JSON Web Tokens (JWT)
+     - Quản lý phiên đăng nhập người dùng
+     - Bảo vệ các route yêu cầu authentication
+
+   • Flask-Bcrypt (v1.0.1)
+     - Mã hóa mật khẩu người dùng
+     - Sử dụng thuật toán Bcrypt an toàn
+     - Kiểm tra mật khẩu khi đăng nhập
+
+   • python-dotenv (v1.0.0)
+     - Đọc biến môi trường từ file .env
+     - Bảo vệ thông tin nhạy cảm (API keys, passwords)
+     - Tách cấu hình khỏi code
+
+3. EMAIL
+--------
+   • Flask-Mail (v0.9.1)
+     - Gửi email từ ứng dụng
+     - Xác thực tài khoản, reset password
+     - Thông báo cho người dùng
+
+4. DATABASE
+-----------
+   • SQLAlchemy (v2.0.23)
+     - ORM (Object-Relational Mapping) chính
+     - Chuyển đổi giữa Python objects và database tables
+     - Quản lý relationships và queries
+
+   • psycopg2-binary (v2.9.9)
+     - Driver kết nối PostgreSQL
+     - Thực thi SQL queries
+     - Xử lý kết nối database pool
+
+5. PAYMENT INTEGRATION
+----------------------
+   • requests (v2.31.0)
+     - Gọi API HTTP/HTTPS
+     - Tích hợp với payment gateways
+     - Lấy dữ liệu từ external services
+
+6. UTILITIES
+------------
+   • python-dateutil (v2.8.2)
+     - Xử lý và tính toán ngày tháng
+     - Parse các định dạng date/time khác nhau
+     - Tính khoảng cách thời gian
+
+   • Pillow (v10.1.0)
+     - Xử lý hình ảnh
+     - Resize, crop, filter ảnh đại diện
+     - Tạo thumbnails
+
+7. EXPORT & REPORTS
+-------------------
+   • pandas (v2.1.4)
+     - Xử lý và phân tích dữ liệu
+     - Tạo báo cáo từ database
+     - Export dữ liệu sang các định dạng khác
+
+   • openpyxl (v3.1.2)
+     - Đọc và ghi file Excel (.xlsx)
+     - Export báo cáo chi tiêu ra Excel
+     - Tạo spreadsheets với formatting
+
+   • reportlab (v4.0.7)
+     - Tạo file PDF động
+     - Export báo cáo chi tiêu ra PDF
+     - Tùy chỉnh layout và styling
+
+8. TESTING
+----------
+   • pytest (v7.4.3)
+     - Framework testing chính
+     - Viết và chạy unit tests
+     - Test automation
+
+   • pytest-cov (v4.1.0)
+     - Đo code coverage khi test
+     - Tạo báo cáo coverage
+     - Đảm bảo chất lượng code
+
+   • pytest-flask (v1.3.0)
+     - Extension pytest cho Flask
+     - Test Flask applications dễ dàng hơn
+     - Fixtures cho Flask app, client
+
+   • Flask-Testing (v0.8.1)
+     - Utilities để test Flask apps
+     - TestCase classes
+     - Helper methods cho testing
+
+9. DEVELOPMENT
+--------------
+   • python-decouple (v3.8)
+     - Quản lý cấu hình môi trường
+     - Tách settings khỏi code
+     - Support nhiều môi trường (dev, prod)
+
+
+══════════════════════════════════════════════════════════
+II. THƯ VIỆN FRONTEND (JAVASCRIPT/CSS)
+══════════════════════════════════════════════════════════
+
+1. CSS FRAMEWORKS
+-----------------
+   • Bootstrap (v5.3.0)
+     - Framework CSS responsive chính
+     - Cung cấp grid system, components
+     - Tạo giao diện đẹp và responsive
+     - Components: navbar, cards, modals, forms, buttons
+     - Link: https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css
+
+   • Font Awesome (v6.4.0)
+     - Thư viện icon vector
+     - Hơn 2000+ icons miễn phí
+     - Dùng cho UI/UX (users, wallet, home, etc.)
+     - Link: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css
+
+2. JAVASCRIPT LIBRARIES
+-----------------------
+   • Bootstrap Bundle JS (v5.3.0)
+     - JavaScript cho Bootstrap components
+     - Xử lý modals, dropdowns, tooltips
+     - Interactive UI components
+     - Bao gồm Popper.js cho positioning
+     - Link: https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js
+
+   • Chart.js (v4.4.0)
+     - Thư viện vẽ biểu đồ JavaScript
+     - Tạo charts: line, bar, pie, doughnut
+     - Hiển thị thống kê chi tiêu
+     - Responsive và animated charts
+     - Link: https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js
+
+3. CUSTOM JAVASCRIPT
+--------------------
+   • app.js (Custom)
+     - JavaScript tùy chỉnh của ứng dụng
+     - Xử lý authentication token
+     - API calls và DOM manipulation
+     - Form validation và user interactions
+
+

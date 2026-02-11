@@ -1,0 +1,105 @@
+================================================================================
+HƯỚNG DẪN DEPLOY EXPENSE SPLITTER BẰNG DOCKER
+================================================================================
+
+BƯỚC 1: CÀI ĐẶT DOCKER TRÊN SERVER
+-----------------------------------
+# Kết nối SSH vào server
+ssh user@your-server-ip
+
+# Cài Docker
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+
+# Cài Docker Compose
+sudo apt install docker-compose -y
+
+# Thêm user vào docker group
+sudo usermod -aG docker $USER
+newgrp docker
+
+# Kiểm tra
+docker --version
+docker-compose --version
+
+
+BƯỚC 2: CLONE PROJECT
+----------------------
+# Clone repository
+git clone https://github.com/yourusername/ExpenseSplitter.git
+cd ExpenseSplitter
+
+
+BƯỚC 3: CẤU HÌNH .ENV
+----------------------
+# Copy file mẫu
+cp .env.example .env
+
+# Sửa file .env
+nano .env
+
+# Tạo SECRET_KEY mạnh
+python3 -c 'import secrets; print(secrets.token_hex(32))'
+
+# Nội dung .env cần sửa:
+# ----------------------
+FLASK_ENV=production
+SECRET_KEY=<copy-key-vừa-tạo-ở-trên>
+JWT_SECRET_KEY=<tạo-key-mới-bằng-lệnh-python-ở-trên>
+
+# Database
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@db:5432/expense_splitter
+
+# Email
+MAIL_SERVER=smtp-relay.brevo.com
+MAIL_PORT=587
+MAIL_USE_TLS=True
+MAIL_USERNAME=your-email@gmail.com
+MAIL_PASSWORD=your-email-password
+MAIL_DEFAULT_SENDER=your-email@gmail.com
+
+# VNPay (Production)
+VNPAY_TMN_CODE=your-vnpay-code
+VNPAY_HASH_SECRET=your-vnpay-secret
+VNPAY_URL=https://pay.vnpay.vn/paymentv2/vpcpay.html
+
+BƯỚC 4: CHẠY DOCKER
+--------------------
+# Chạy production mode (PostgreSQL)
+docker-compose --profile production up -d
+
+# Hoặc chạy development mode (SQLite) - không khuyến nghị cho production
+docker-compose up -d
+
+
+BƯỚC 5: KIỂM TRA
+----------------
+# Xem containers đang chạy
+docker-compose ps
+
+# Xem logs
+docker-compose logs -f web-prod
+
+# Kiểm tra app
+curl http://localhost:5000
+
+# Nếu mọi thứ OK, bạn sẽ thấy response từ app
+
+
+BƯỚC 6: MỞ PORT (Nếu có firewall)
+----------------------------------
+# Mở port 5000 (hoặc port bạn dùng)
+sudo ufw allow 5000
+
+# Mở port 80 và 443 nếu dùng Nginx
+sudo ufw allow 80
+sudo ufw allow 443
+
+
+BƯỚC 7: TRUY CẬP APP
+--------------------
+# Mở browser và truy cập:
+http://dia-chi-ip:5000
+
+
+
